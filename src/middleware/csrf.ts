@@ -24,7 +24,13 @@ export function csrfProtection(req: Request, res: Response, next: NextFunction) 
   }
 
   const origin = req.get("origin");
-  if (!origin || origin !== env.CLIENT_URL) {
+  const allowedOrigins = new Set([
+    env.CLIENT_URL,
+    "http://localhost:3000",
+    ...env.ALLOWED_ORIGINS.split(",").map((value) => value.trim()).filter(Boolean),
+  ]);
+
+  if (!origin || !allowedOrigins.has(origin)) {
     return next(new AppError("Invalid request origin", 403));
   }
 

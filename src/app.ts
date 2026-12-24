@@ -19,7 +19,20 @@ export const app = express();
 app.use(helmet());
 app.use(
   cors({
-    origin: env.CLIENT_URL,
+    origin(origin, callback) {
+      const allowedOrigins = new Set([
+        env.CLIENT_URL,
+        "http://localhost:3000",
+        ...env.ALLOWED_ORIGINS.split(",").map((value) => value.trim()).filter(Boolean),
+      ]);
+
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(null, false);
+    },
     credentials: true,
   })
 );
