@@ -93,7 +93,7 @@ model Payment {
   stripeSessionId       String        @unique
   stripePaymentIntentId String?       @unique
   amount                Decimal       @db.Decimal(10, 2)
-  currency              String        @default("usd")
+  currency              String        @default("bdt")
   status                PaymentStatus @default(PENDING)
   createdAt             DateTime      @default(now())
   updatedAt             DateTime      @updatedAt

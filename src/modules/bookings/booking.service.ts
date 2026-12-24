@@ -28,6 +28,13 @@ const bookingInclude = {
       email: true,
     },
   },
+  payment: {
+    select: {
+      status: true,
+      amount: true,
+      currency: true,
+    },
+  },
 } as const;
 
 type AuthUser = { id: string; role: string };
@@ -52,6 +59,7 @@ function serializeBooking<
     date: Date;
     totalPrice: { toString(): string };
     turf: { pricePerHour: { toString(): string } };
+    payment?: { amount: { toString(): string }; status: string; currency: string } | null;
   },
 >(booking: T) {
   return {
@@ -62,6 +70,12 @@ function serializeBooking<
       ...booking.turf,
       pricePerHour: booking.turf.pricePerHour.toString(),
     },
+    payment: booking.payment
+      ? {
+          ...booking.payment,
+          amount: booking.payment.amount.toString(),
+        }
+      : null,
   };
 }
 
