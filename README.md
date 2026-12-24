@@ -2,6 +2,26 @@
 
 Express and Prisma API for the TurfBook turf booking platform.
 
+## Live links
+- API: https://turfbook-server-2huy.onrender.com (health: `/health`). The free Render instance sleeps when idle, so the first request can take about 50 seconds.
+- Client app: https://turfbook-client-ten.vercel.app
+- Client repo: https://github.com/HasnathAhmedTamim/turfbook-client
+- Server repo: https://github.com/HasnathAhmedTamim/turfbook-server
+
+## Roles
+| Role | Access |
+|---|---|
+| PLAYER | Browse turfs, book and pay for slots, view and cancel own bookings |
+| OWNER | CRUD on own turfs, approve or decline requests for own turfs |
+| ADMIN | All users (change role, block), all turfs, all bookings, all payments |
+
+Access is enforced here with `authenticate` and `authorize(...)` middleware plus ownership checks (`canManageTurf`, `canManageTurfBooking`).
+
+## Key design decisions
+- **No double booking:** a booking holds an hourly slot, and overlapping active bookings for the same turf and time are rejected with `409`.
+- **Server-side payment verification:** the client never marks a booking paid. The Stripe webhook and `POST /api/payments/confirm` both check the Checkout session with Stripe before the booking becomes `PAID`.
+- **JWT in an HttpOnly cookie** with a CSRF double-submit token, so scripts cannot read the token.
+
 ## Features
 
 - JWT cookie authentication with CSRF and blocked-user checks
@@ -69,7 +89,7 @@ The API runs at `http://localhost:5000`.
 npm run prisma:seed
 ```
 
-This creates or updates only these test accounts:
+This creates or updates these test accounts and a set of sample Dhaka turfs owned by the owner account:
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -77,7 +97,7 @@ This creates or updates only these test accounts:
 | OWNER | `owner@turfbook.test` | `Test1234!` |
 | ADMIN | `admin@turfbook.test` | `Test1234!` |
 
-Set `SEED_PASSWORD` to use a different password. The seed script does not add invented turfs or bookings.
+Set `SEED_PASSWORD` to use a different password. The seed script does not create bookings or payments.
 
 ## Render deployment
 
