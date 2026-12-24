@@ -7,7 +7,9 @@ import { prisma } from "./lib/prisma.js";
 import { csrfProtection } from "./middleware/csrf.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { adminRouter } from "./modules/admin/admin.routes.js";
 import { bookingRouter } from "./modules/bookings/booking.routes.js";
+import { dashboardRouter } from "./modules/dashboards/dashboard.routes.js";
 import { paymentRouter } from "./modules/payments/payment.routes.js";
 import { handleStripeWebhook } from "./modules/payments/payment.webhook.js";
 import { turfRouter } from "./modules/turfs/turf.routes.js";
@@ -50,6 +52,8 @@ app.get("/health", async (_req, res, next) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/dashboard", dashboardRouter);
+app.use("/api/admin", adminRouter);
 app.use("/api/turfs", turfRouter);
 app.use("/api/bookings", bookingRouter);
 app.use("/api/payments", paymentRouter);
