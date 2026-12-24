@@ -40,6 +40,8 @@ async function main() {
   const turfs = [
     {
       name: "Turf Nation",
+      imageUrl:
+        "https://cdn.prosystem.com.bd/images/TurfNation/1759907168401-img-20250528-wa0008.jpg",
       description:
         "Dedicated 5v5 and 6v6 football pitches, cricket nets, changing rooms, free parking, and an on-site cafe.",
       location: "A, 115, 116 Bir Uttam Mir Shawkat Sarak, Dhaka",
@@ -58,6 +60,8 @@ async function main() {
     },
     {
       name: "JAFF Arena & Academy",
+      imageUrl:
+        "https://jaff.com.bd/public/img/single_image/ZfUyabout.jpg",
       description:
         "Popular indoor 5v5, 6v6, and 7v7 futsal venue opposite Jamuna Future Park with changing rooms and a canteen.",
       location: "RC6F+RR6, Bashundhara Main Gate, Dhaka",
@@ -67,6 +71,8 @@ async function main() {
     },
     {
       name: "DBox Sports Complex",
+      imageUrl:
+        "https://api.dboxsports.com/uploads/facilities/2181dd25c02f47cd.png?w=960",
       description:
         "Multi-sport Mirpur complex for 5v5 and 6v6 futsal, swimming, and badminton. Standard cleats and boots are prohibited on the turf.",
       location: "Mirpur, Dhaka",
@@ -76,6 +82,8 @@ async function main() {
     },
     {
       name: "Rivershore Sports Arena",
+      imageUrl:
+        "https://fitnessprobd.com/wp-content/uploads/2026/11/rivershore-sports-arena-hazaribagh-1.webp",
       description:
         "Spacious international-standard pitch suited for 7-a-side football in West Dhanmondi and Hazaribagh.",
       location: "West Dhanmondi / Hazaribagh, Old Dhaka",
@@ -85,6 +93,8 @@ async function main() {
     },
     {
       name: "NDE Sports Facility",
+      imageUrl:
+        "https://fitnessprobd.com/wp-content/uploads/2026/11/nde-sports-facility-bashundhara.webp",
       description:
         "Well-maintained artificial pitch for 4v4 to 6v6 matches with changing rooms and washrooms.",
       location: "RCGM+67M, Road 5, Dhaka",
@@ -103,6 +113,8 @@ async function main() {
     },
     {
       name: "Aziz Manzil Sports Complex",
+      imageUrl:
+        "https://azizmanzilsc.com/media/DSC00944.jpg",
       description:
         "Centrally located Segunbagicha venue for quick evening football and multi-sport sessions.",
       location: "Segunbagicha, Dhaka",

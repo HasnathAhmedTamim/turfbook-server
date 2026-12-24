@@ -65,16 +65,14 @@ export async function listPublicTurfs(query: unknown) {
           : { createdAt: "desc" };
 
   const skip = (filters.page - 1) * filters.limit;
-  const [total, turfs] = await prisma.$transaction([
-    prisma.turf.count({ where }),
-    prisma.turf.findMany({
-      where,
-      orderBy,
-      skip,
-      take: filters.limit,
-      select: turfListSelect,
-    }),
-  ]);
+  const total = await prisma.turf.count({ where });
+  const turfs = await prisma.turf.findMany({
+    where,
+    orderBy,
+    skip,
+    take: filters.limit,
+    select: turfListSelect,
+  });
 
   return {
     turfs: turfs.map(serializeTurf),
