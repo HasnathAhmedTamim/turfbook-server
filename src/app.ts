@@ -1,9 +1,12 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 import { prisma } from "./lib/prisma.js";
+import { csrfProtection } from "./middleware/csrf.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export const app = express();
 
@@ -15,6 +18,8 @@ app.use(
   })
 );
 app.use(express.json());
+app.use(cookieParser());
+app.use(csrfProtection);
 
 app.get("/health", async (_req, res, next) => {
   try {
@@ -28,5 +33,7 @@ app.get("/health", async (_req, res, next) => {
     next(error);
   }
 });
+
+app.use("/api/auth", authRouter);
 
 app.use(errorHandler);
