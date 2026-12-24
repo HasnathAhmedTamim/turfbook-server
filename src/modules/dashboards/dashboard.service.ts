@@ -74,9 +74,9 @@ export async function getPlayerDashboard(user: { id: string }) {
       prisma.booking.findMany({
         where: {
           playerId: user.id,
-          date: { gte: weekStart },
+          createdAt: { gte: weekStart },
         },
-        select: { date: true, status: true },
+        select: { createdAt: true, status: true },
       }),
     ]);
   const weeklyActivity = Array.from({ length: 7 }).map((_, index) => {
@@ -86,7 +86,7 @@ export async function getPlayerDashboard(user: { id: string }) {
     return {
       date: key,
       label: date.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }),
-      bookings: activity.filter((item) => formatDate(item.date) === key).length,
+      bookings: activity.filter((item) => formatDate(item.createdAt) === key).length,
     };
   });
 
@@ -146,9 +146,9 @@ export async function getOwnerDashboard(user: { id: string }) {
     prisma.booking.findMany({
       where: {
         turf: { ownerId: user.id },
-        date: { gte: weekStart },
+        createdAt: { gte: weekStart },
       },
-      select: { date: true, status: true },
+      select: { createdAt: true, status: true },
     }),
     prisma.payment.findMany({
       where: {
@@ -175,7 +175,7 @@ export async function getOwnerDashboard(user: { id: string }) {
     return {
       date: key,
       label: date.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }),
-      bookings: weeklyBookings.filter((item) => formatDate(item.date) === key).length,
+      bookings: weeklyBookings.filter((item) => formatDate(item.createdAt) === key).length,
     };
   });
 
@@ -226,8 +226,8 @@ export async function getAdminDashboard() {
     prisma.booking.count({ where: { status: "APPROVED" } }),
     prisma.booking.count({ where: { status: "CANCELLED" } }),
     prisma.booking.findMany({
-      where: { date: { gte: startOfLastSevenDays() } },
-      select: { date: true },
+      where: { createdAt: { gte: startOfLastSevenDays() } },
+      select: { createdAt: true },
     }),
   ]);
 
@@ -239,7 +239,7 @@ export async function getAdminDashboard() {
     return {
       date: key,
       label: date.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }),
-      bookings: weeklyBookings.filter((item) => formatDate(item.date) === key).length,
+      bookings: weeklyBookings.filter((item) => formatDate(item.createdAt) === key).length,
     };
   });
 
