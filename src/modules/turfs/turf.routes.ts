@@ -2,6 +2,7 @@ import { Router } from "express";
 import { authenticate } from "../../middleware/authenticate.js";
 import { authorize } from "../../middleware/authorize.js";
 import { optionalAuthenticate } from "../../middleware/optionalAuthenticate.js";
+import { getTurfSlots } from "../bookings/booking.service.js";
 import {
   createTurf,
   deleteTurf,
@@ -35,6 +36,15 @@ turfRouter.post("/", authenticate, authorize("OWNER", "ADMIN"), async (req, res,
   try {
     const turf = await createTurf(req.user!, req.body);
     res.status(201).json({ success: true, turf });
+  } catch (error) {
+    next(error);
+  }
+});
+
+turfRouter.get("/:id/slots", async (req, res, next) => {
+  try {
+    const result = await getTurfSlots(String(req.params.id), req.query);
+    res.json({ success: true, ...result });
   } catch (error) {
     next(error);
   }

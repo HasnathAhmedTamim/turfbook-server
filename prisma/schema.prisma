@@ -14,11 +14,13 @@ enum Role {
 }
 
 enum BookingStatus {
-  PENDING
+  PENDING_PAYMENT
   PAID
+  PENDING_APPROVAL
   APPROVED
   COMPLETED
   CANCELLED
+  PAYMENT_FAILED
 }
 
 enum PaymentStatus {
@@ -74,7 +76,7 @@ model Booking {
   startHour  Int
   endHour    Int
   totalPrice Decimal       @db.Decimal(10, 2)
-  status     BookingStatus @default(PENDING)
+  status     BookingStatus @default(PENDING_PAYMENT)
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
   payment    Payment?

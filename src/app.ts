@@ -7,6 +7,7 @@ import { prisma } from "./lib/prisma.js";
 import { csrfProtection } from "./middleware/csrf.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { bookingRouter } from "./modules/bookings/booking.routes.js";
 import { turfRouter } from "./modules/turfs/turf.routes.js";
 
 export const app = express();
@@ -37,5 +38,6 @@ app.get("/health", async (_req, res, next) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/turfs", turfRouter);
+app.use("/api/bookings", bookingRouter);
 
 app.use(errorHandler);
