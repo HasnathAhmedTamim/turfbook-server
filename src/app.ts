@@ -38,6 +38,15 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(csrfProtection);
 
+app.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    name: "TurfBook API",
+    message: "TurfBook backend is running",
+    health: "/health",
+  });
+});
+
 app.get("/health", async (_req, res, next) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
